@@ -1,0 +1,11 @@
+# Compiled Java files
+*.class
+out/
+
+# Local runtime expense data
+expenses.csv
+
+# OS and log files
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/style.css" />
+  <!-- Chart.js CDN for the spending-by-category doughnut chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header & Monthly Budget Control -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">₹</div>
+        <div>
+          <h1>Student Expense Tracker</h1>
+          <p class="subtitle">Track daily college spending &amp; stay within your monthly budget</p>
+        </div>
+      </div>
+
+      <div class="budget-control">
+        <label for="budget-input">Monthly Budget (₹)</label>
+        <input
+          type="number"
+          id="budget-input"
+          min="0"
+          step="100"
+          placeholder="e.g. 5000"
+        />
+      </div>
+    </header>
+
+    <!-- Red Warning Banner when Monthly Budget is Exceeded -->
+    <div id="budget-warning" class="warning-banner hidden" role="alert">
+      <span class="warning-icon" aria-hidden="true">!</span>
+      <span id="budget-warning-text">You have exceeded your monthly budget!</span>
+    </div>
+
+    <!-- 3 Summary Cards -->
+    <section class="summary-grid" aria-label="Expense Summary">
+      <article class="card summary-card accent-teal">
+        <span class="card-label">Total Spent</span>
+        <strong id="total-spent" class="card-value">₹0.00</strong>
+        <span id="expense-count" class="card-meta">0 expenses recorded</span>
+      </article>
+
+      <article class="card summary-card accent-orange">
+        <span class="card-label">Budget Left</span>
+        <strong id="budget-left" class="card-value">₹0.00</strong>
+        <span id="budget-meta" class="card-meta">Set your monthly budget</span>
+      </article>
+
+      <article class="card summary-card accent-mix">
+        <span class="card-label">Top Category</span>
+        <strong id="top-category" class="card-value">—</strong>
+        <span id="top-category-amount" class="card-meta">No spending yet</span>
+      </article>
+    </section>
+
+    <!-- Main Content: Add Form + Chart -->
+    <main class="dashboard-grid">
+      <!-- Add Expense Form -->
+      <section class="card panel">
+        <div class="panel-header">
+          <h2>Add New Expense</h2>
+          <span class="pill-tag">Quick Entry</span>
+        </div>
+
+        <form id="expense-form" novalidate>
+          <div id="form-error" class="form-error hidden" role="alert"></div>
+
+          <div class="form-group">
+            <label for="title">Title</label>
+            <input
+              type="text"
+              id="title"
+              name="title"
+              placeholder="e.g. Canteen Lunch, Metro Card, DSA Book"
+              maxlength="80"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="amount">Amount (₹)</label>
+              <input
+                type="number"
+                id="amount"
+                name="amount"
+                placeholder="0.00"
+                min="0.01"
+                step="0.01"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="date">Date</label>
+              <input type="date" id="date" name="date" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+              <option value="FOOD">Food</option>
+              <option value="TRAVEL">Travel</option>
+              <option value="BOOKS">Books</option>
+              <option value="ENTERTAINMENT">Entertainment</option>
+              <option value="OTHER">Other</option>
+            </select>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn-primary">
+            + Add Expense
+          </button>
+        </form>
+      </section>
+
+      <!-- Category Spending Doughnut Chart -->
+      <section class="card panel chart-panel">
+        <div class="panel-header">
+          <h2>Spending by Category</h2>
+          <span class="pill-tag teal">Breakdown</span>
+        </div>
+
+        <div class="chart-wrapper">
+          <canvas id="category-chart"></canvas>
+          <div id="chart-empty" class="chart-empty hidden">
+            Add an expense to see your category breakdown.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Expenses History Table -->
+    <section class="card panel table-panel">
+      <div class="panel-header">
+        <h2>Recent Expenses</h2>
+        <span id="table-count" class="pill-tag">0 items</span>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Date</th>
+              <th class="align-right">Amount</th>
+              <th class="align-center">Action</th>
+            </tr>
+          </thead>
+          <tbody id="expenses-tbody">
+            <tr>
+              <td colspan="5" class="empty-row">
+                No expenses added yet. Use the form above to record your first expense!
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
